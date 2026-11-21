@@ -65,16 +65,75 @@ function Player(mark, name, player_num) {
     return {getMark, getName, setName};
 }
 
+//controls the game flow and state
 function gameController() {
+    //gameBoard object is global
     let player1 = Player('X', 'Player 1', 1);
     let player2 = Player('O', 'Player 2', 2);
     let isGameOver = false;
     let isTied = false;
     let activePlayer = player1;
 
-    let winCombos = [[0, 1, 2], []];
+    let winCombos = [
+                        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+                        [0, 3, 6,], [1, 4, 7], [2, 5, 8],
+                        [0, 4, 8], [2, 4, 6]
 
-    return {};
+                    ];
+
+    const getGameOverStatus = () => {
+        return isGameOver;
+    }
+
+    const getTieStatus = () => {
+        return isTied;
+    }
+
+    const getPlayer1 = () => {
+        return player1;
+    }
+
+    const getPlayer2 = () => {
+        return player2;
+    }
+
+    const getActivePlayer = () => {
+        return activePlayer;
+    }
+
+    const switchActivePlayer = () => {
+        activePlayer = (activePlayer === player1) ? player2 : player1;
+    }
+
+    const printNewTurn = () => {
+        gameBoard.printBoard();
+        console.log(`${(getActivePlayer()).getName()}'s Turn.`);
+    }
+
+    const checkForWin = () => {
+
+    }
+
+    const checkForTie = () => {
+
+    }
+
+    const playTurn = (position) => {
+        if (isGameOver === true) {
+            return;
+        }
+
+        if (gameBoard.isFilled(position)) {
+            console.log('ERROR! Please enter another position as the one you entered is filled.');
+            return;
+        } else {
+            gameBoard.inputMark((getActivePlayer()).getMark(), position);
+            //possibly check for a win
+            //possibly check for a tie?
+        }
+    }
+
+    return {getActivePlayer};
 
 }
 
