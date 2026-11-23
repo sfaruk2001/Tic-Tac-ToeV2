@@ -110,8 +110,13 @@ function gameController() {
         console.log(`${(getActivePlayer()).getName()}'s Turn.`);
     }
 
-    const checkForWin = () => {
-
+    const checkForWin = (board, player) => {
+        for (let i = 0; i < winCombos.length; i++) {
+            if (board[(winCombos[i][0])] ===  player.getMark() && board[(winCombos[i][1])] === player.getMark() && board[winCombos([i][3])] === player.getMark()) {
+                isGameOver = true;
+                return;
+            }
+        } 
     }
 
     const checkForTie = () => {
@@ -129,6 +134,13 @@ function gameController() {
         } else {
             gameBoard.inputMark((getActivePlayer()).getMark(), position);
             //possibly check for a win
+            checkForWin(gameBoard, getActivePlayer());
+            if (gameOver === true) {
+                gameBoard.printBoard;
+                console.log(`${getActivePlayer().getName} has won the game`);
+                return;
+            }
+            
             //possibly check for a tie?
         }
     }
