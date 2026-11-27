@@ -35,7 +35,13 @@ let gameBoard = (function GameBoard() {
         console.log(board2d);
     }
 
-    return { getBoard, inputMark, printBoard, isFilled };
+    const clearBoard = () => {
+        for (let i = 0; i < board.length; i++) {
+            board[i] = '';
+        }
+    }
+
+    return { getBoard, inputMark, printBoard, isFilled, clearBoard };
 })();
 
 //player_num denotes if 1st or 2nd player
@@ -112,19 +118,27 @@ function gameController() {
 
     const checkForWin = (board, player) => {
         for (let i = 0; i < winCombos.length; i++) {
-            if (board[(winCombos[i][0])] ===  player.getMark() && board[(winCombos[i][1])] === player.getMark() && board[winCombos([i][3])] === player.getMark()) {
+            if (board[(winCombos[i][0])] ===  player.getMark() && board[(winCombos[i][1])] === player.getMark() && board[(winCombos[i][2])] === player.getMark()) {
                 isGameOver = true;
                 return;
             }
         } 
     }
 
-    const checkForTie = () => {
+    const checkForTie = (board) => {
+        for (let i = 0; i < board.length; i++) {
+            if(board[i] === '') {
+                return;
+            }
+        }
 
+        isTied = true;
+        isGameOver = true;
     }
 
     const playTurn = (position) => {
         if (isGameOver === true) {
+            console.log("The game is Over!");
             return;
         }
 
@@ -133,21 +147,41 @@ function gameController() {
             return;
         } else {
             gameBoard.inputMark((getActivePlayer()).getMark(), position);
+
             //possibly check for a win
-            checkForWin(gameBoard, getActivePlayer());
-            if (gameOver === true) {
-                gameBoard.printBoard;
-                console.log(`${getActivePlayer().getName} has won the game`);
+            checkForWin(gameBoard.getBoard(), getActivePlayer());
+            if (isGameOver === true) {
+                gameBoard.printBoard();
+                console.log(`${getActivePlayer().getName()} has won the game`);
                 return;
             }
             
             //possibly check for a tie?
+            checkForTie(gameBoard.getBoard());
+            if (isTied === true && isGameOver === true) {
+                gameBoard.printBoard();
+                console.log(`It's a tie!`);
+                return;
+            }
+
+
+            switchActivePlayer();
+            printNewTurn();
         }
     }
 
-    return {getActivePlayer};
+    const resetGame = () => {
+        gameBoard.clearBoard();
+        isGameOver = false;
+        isTied = false; 
+        activePlayer = player1;
+    }
+
+    return {getActivePlayer, getPlayer1, getPlayer2, getTieStatus, getGameOverStatus, playTurn, resetGame, getBoard: gameBoard.getBoard};
 
 }
+
+let game = gameController();
 
 
 
