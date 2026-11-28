@@ -143,7 +143,7 @@ function gameController() {
         }
 
         if (gameBoard.isFilled(position)) {
-            console.log('ERROR! Please enter another position as the one you entered is filled.');
+            console.log('ERROR! Please enter another position as the one you entered is invalid.');
             return;
         } else {
             gameBoard.inputMark((getActivePlayer()).getMark(), position);
