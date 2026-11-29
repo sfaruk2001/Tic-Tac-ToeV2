@@ -55,7 +55,7 @@ function Player(mark, name, player_num) {
         return name;
     }
 
-   const setName = (newName) => {
+    const setName = (newName) => {
         //In case we need to give default name
         if (newName === '') {
             if (player_num === 1) {
@@ -68,11 +68,11 @@ function Player(mark, name, player_num) {
         }
     }
 
-    return {getMark, getName, setName};
+    return { getMark, getName, setName };
 }
 
 //controls the game flow and state
-function gameController() {
+const game = (function gameController() {
     //gameBoard object is global
     let player1 = Player('X', 'Player 1', 1);
     let player2 = Player('O', 'Player 2', 2);
@@ -81,11 +81,11 @@ function gameController() {
     let activePlayer = player1;
 
     let winCombos = [
-                        [0, 1, 2], [3, 4, 5], [6, 7, 8],
-                        [0, 3, 6,], [1, 4, 7], [2, 5, 8],
-                        [0, 4, 8], [2, 4, 6]
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6,], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
 
-                    ];
+    ];
 
     const getGameOverStatus = () => {
         return isGameOver;
@@ -118,16 +118,16 @@ function gameController() {
 
     const checkForWin = (board, player) => {
         for (let i = 0; i < winCombos.length; i++) {
-            if (board[(winCombos[i][0])] ===  player.getMark() && board[(winCombos[i][1])] === player.getMark() && board[(winCombos[i][2])] === player.getMark()) {
+            if (board[(winCombos[i][0])] === player.getMark() && board[(winCombos[i][1])] === player.getMark() && board[(winCombos[i][2])] === player.getMark()) {
                 isGameOver = true;
                 return;
             }
-        } 
+        }
     }
 
     const checkForTie = (board) => {
         for (let i = 0; i < board.length; i++) {
-            if(board[i] === '') {
+            if (board[i] === '') {
                 return;
             }
         }
@@ -155,7 +155,7 @@ function gameController() {
                 console.log(`${getActivePlayer().getName()} has won the game`);
                 return;
             }
-            
+
             //possibly check for a tie?
             checkForTie(gameBoard.getBoard());
             if (isTied === true && isGameOver === true) {
@@ -173,15 +173,65 @@ function gameController() {
     const resetGame = () => {
         gameBoard.clearBoard();
         isGameOver = false;
-        isTied = false; 
+        isTied = false;
         activePlayer = player1;
     }
 
-    return {getActivePlayer, getPlayer1, getPlayer2, getTieStatus, getGameOverStatus, playTurn, resetGame, getBoard: gameBoard.getBoard};
+    return { getActivePlayer, getPlayer1, getPlayer2, getTieStatus, getGameOverStatus, playTurn, resetGame, getBoard: gameBoard.getBoard };
+
+})();
+
+//Display object. When finished it should be an IIFE
+function displayController() {
+    let boardContainer = document.querySelector('.container');
+    let cellArr = document.querySelectorAll('.cell');
+    let status = document.querySelector('.gameStatus');
+    let reset = document.querySelector('.reset');
+
+    const render = () => {
+        for (let i = 0; i < cellArr.length; i++) {
+            cellArr[i].textContent = game.getBoard()[i];
+        }
+
+        if (game.getTieStatus()) {
+            status.textContent = "It's a tie";
+        } else if (game.getGameOverStatus()) {
+            status.textContent = `${game.getActivePlayer().getName()} won the game!`;
+        } else {
+            status.textContent = `${game.getActivePlayer().getName()}'s turn!`;
+        }
+
+
+    }
+
+    const inputTurn = (e) => {
+        let cellPosition = e.target.dataset.pos;
+        game.playTurn(cellPosition);
+        render();
+    }
+
+    const resetGame = () => {
+        game.resetGame();
+        render();
+    }
+
+    boardContainer.addEventListener('click', inputTurn);
+    reset.addEventListener('click', resetGame);
+    
+
+    return {render, inputTurn};
 
 }
 
-let game = gameController();
+
+//Testing displayController if works. 
+let display = displayController();
+
+
+
+
+
+
 
 
 
