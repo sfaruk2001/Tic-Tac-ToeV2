@@ -187,6 +187,10 @@ function displayController() {
     let cellArr = document.querySelectorAll('.cell');
     let status = document.querySelector('.gameStatus');
     let reset = document.querySelector('.reset');
+    let submit = document.querySelector('.submitButton');
+    let form = document.querySelector('form');
+    let p1Input = document.querySelector('#p1-input');
+    let p2Input = document.querySelector('#p2-input');
 
     const render = () => {
         for (let i = 0; i < cellArr.length; i++) {
@@ -215,8 +219,22 @@ function displayController() {
         render();
     }
 
+    const inputPlayers = () => {
+        form.setAttribute('style', "display: none;");
+        game.getPlayer1().setName(p1Input.value);
+        game.getPlayer2().setName(p2Input.value);
+        status.textContent = `${game.getActivePlayer().getName()}'s turn`;
+        boardContainer.setAttribute('style', 'display: grid;');
+        status.setAttribute('style', 'display: block;');
+        submit.setAttribute('style', 'display: block;');
+        reset.setAttribute('style', 'display: block;');
+        
+
+    }
+
     boardContainer.addEventListener('click', inputTurn);
     reset.addEventListener('click', resetGame);
+    submit.addEventListener('click', inputPlayers);
     
 
     return {render, inputTurn};

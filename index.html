@@ -9,8 +9,19 @@
 </head>
 <body>
     <h1 class="title">Tic Tac Toe</h1>
-    <div class="gameStatus">Player 1's Turn</div>
-    <div class="container">
+    <form class="player-input" action method="dialog">
+            <label for="p1-input">
+                Player 1:
+                <input type="text" id="p1-input" name="p1-name" />
+            </label>
+            <label for="p2-input">
+                Player 2:
+                <input type="text" id="p2-input" name="p2-name" />
+            </label>
+            <button class="submitButton" type="submit">Submit</button>
+    </form>
+    <div class="gameStatus" style="display: none;"></div>
+    <div class="container" style="display: none;">
         <div class="cell" data-pos="1"></div>
         <div class="cell" data-pos="2"></div>
         <div class="cell" data-pos="3"></div>
@@ -21,6 +32,6 @@
         <div class="cell" data-pos="8"></div>
         <div class="cell" data-pos="9"></div>
     </div>
-    <button class="reset">Reset</button>
+    <button class="reset" style="display: none;">Reset</button>
 </body>
 </html>
