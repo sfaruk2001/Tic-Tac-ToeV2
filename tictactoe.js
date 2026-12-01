@@ -182,7 +182,7 @@ const game = (function gameController() {
 })();
 
 //Display object. When finished it should be an IIFE
-function displayController() {
+(function displayController() {
     let boardContainer = document.querySelector('.container');
     let cellArr = document.querySelectorAll('.cell');
     let status = document.querySelector('.gameStatus');
@@ -235,15 +235,10 @@ function displayController() {
     boardContainer.addEventListener('click', inputTurn);
     reset.addEventListener('click', resetGame);
     submit.addEventListener('click', inputPlayers);
-    
 
-    return {render, inputTurn};
-
-}
+})();
 
 
-//Testing displayController if works. 
-let display = displayController();
 
 
 
